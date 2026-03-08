@@ -20,6 +20,8 @@
 
 #if __has_include (<driver/i2s_type.h>)
 #include <driver/i2s_type.h>
+#elif __has_include (<driver/i2s_types.h>)
+#include <driver/i2s_types.h>
 #endif
 
 #if __has_include (<esp_idf_version.h>)
@@ -1895,8 +1897,10 @@ static constexpr const uint8_t _pin_table_mbus[][31] = {
       spk_cfg.magnification = 16;
 #if defined SOC_I2S_NUM
       spk_cfg.i2s_port = (i2s_port_t)(SOC_I2S_NUM - 1);
+#elif defined (CONFIG_IDF_TARGET_ESP32) || defined (CONFIG_IDF_TARGET_ESP32S2) || defined (CONFIG_IDF_TARGET_ESP32S3)
+      spk_cfg.i2s_port = (i2s_port_t)1;
 #else
-      spk_cfg.i2s_port = (i2s_port_t)(I2S_NUM_MAX - 1);
+      spk_cfg.i2s_port = (i2s_port_t)0;
 #endif
       switch (_board)
       {

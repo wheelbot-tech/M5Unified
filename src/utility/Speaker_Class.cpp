@@ -45,6 +45,14 @@
 
 namespace m5
 {
+#if !defined(SOC_I2S_NUM)
+ #if defined(CONFIG_IDF_TARGET_ESP32) || defined(CONFIG_IDF_TARGET_ESP32S2) || defined(CONFIG_IDF_TARGET_ESP32S3)
+  #define SOC_I2S_NUM 2
+ #else
+  #define SOC_I2S_NUM 1
+ #endif
+#endif
+
 #if defined (ESP_IDF_VERSION_VAL)
  #if ESP_IDF_VERSION >= ESP_IDF_VERSION_VAL(4, 0, 0)
   #define COMM_FORMAT_I2S (I2S_COMM_FORMAT_STAND_I2S)
@@ -401,11 +409,11 @@ namespace m5
 
     auto dev = &I2S0;
 #if SOC_I2S_NUM >= 2
-    if (i2s_port == i2s_port_t::I2S_NUM_1) { dev = &I2S1; }
+    if (i2s_port == I2S_NUM_1) { dev = &I2S1; }
 #if SOC_I2S_NUM >= 3
-    else if (i2s_port == i2s_port_t::I2S_NUM_2) { dev = &I2S2; }
+    else if (i2s_port == I2S_NUM_2) { dev = &I2S2; }
 #if SOC_I2S_NUM >= 4
-    else if (i2s_port == i2s_port_t::I2S_NUM_3) { dev = &I2S3; }
+    else if (i2s_port == I2S_NUM_3) { dev = &I2S3; }
 #endif
 #endif
 #endif

@@ -14,8 +14,15 @@
 
 #if __has_include(<driver/i2s_std.h>)
  #include <driver/i2s_std.h>
+ #if __has_include(<driver/i2s_types.h>)
+  #include <driver/i2s_types.h>
+ #endif
 #else
  #include <driver/i2s.h>
+#endif
+
+#if !defined(i2s_port_t)
+typedef int i2s_port_t;
 #endif
 
 #endif
@@ -76,7 +83,7 @@ namespace m5
     uint8_t task_pinned_core = ~0;
 
     /// I2S port
-    i2s_port_t i2s_port = i2s_port_t::I2S_NUM_0;
+    i2s_port_t i2s_port = I2S_NUM_0;
   };
 
   class Speaker_Class

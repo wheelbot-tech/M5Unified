@@ -12,7 +12,7 @@ file(GLOB SRCS
 set(COMPONENT_SRCS ${SRCS})
 
 if (IDF_VERSION_MAJOR GREATER_EQUAL 5)
-    set(COMPONENT_REQUIRES M5GFX esp_adc driver)
+    set(COMPONENT_REQUIRES M5GFX esp_adc driver esp_driver_i2s esp_driver_rmt)
 else()
     set(COMPONENT_REQUIRES M5GFX esp_adc_cal)
 endif()
@@ -25,4 +25,3 @@ message(STATUS "M5Unified use component = ${COMPONENT_REQUIRES}" )
 
 
 register_component()
-
